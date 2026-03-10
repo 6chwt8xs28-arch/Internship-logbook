@@ -1,0 +1,86 @@
+@import url("logbook1.css");
+
+.page-title{
+font-size:24px;
+margin-bottom:30px;
+}
+
+/* make sidebar stay visible without breaking responsive layout */
+
+.sidebar{
+position:sticky;
+top:0;
+height:100vh;
+}
+
+/* day section */
+
+.day-section{
+margin-bottom:40px;
+}
+
+.day-title{
+font-size:18px;
+margin-bottom:12px;
+color:#1f6fb0;
+}
+
+/* table */
+
+.activity-table{
+width:100%;
+border-collapse:collapse;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 6px 20px rgba(0,0,0,0.05);
+
+/* keeps columns aligned */
+table-layout:fixed;
+}
+
+.activity-table thead{
+background:#0f1723;
+color:white;
+}
+
+.activity-table th{
+text-align:left;
+padding:14px;
+font-size:14px;
+}
+
+/* lock name column width so activities align */
+
+.activity-table th:first-child,
+.activity-table td:first-child{
+width:220px;
+}
+
+.activity-table td{
+padding:14px;
+border-top:1px solid #eee;
+font-size:14px;
+vertical-align:top;
+word-wrap:break-word;
+}
+
+.activity-table tbody tr:hover{
+background:#f8fafc;
+}
+
+/* responsive */
+
+@media(max-width:720px){
+
+.sidebar{
+position:relative;
+width:100%;
+height:auto;
+}
+
+.main{
+margin-left:0;
+}
+
+}

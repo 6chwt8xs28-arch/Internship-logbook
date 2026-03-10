@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logbook - Days</title>
+<link rel="stylesheet" href="days.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+<aside class="sidebar">
+<div class="brand">
+<div class="logo">Logbook</div>
+<div class="org">Traitz Tech</div>
+</div>
+
+<nav class="side-nav">
+<a href="interface.html" class="nav-item active">My logbook</a>
+</nav>
+
+<div class="sidebar-footer">
+<small>© <span id="year"></span> Logbook</small>
+</div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<h1 class="page-title">Days</h1>
+</header>
+
+<section class="content">
+
+<div class="instruction">
+<strong>Instruction</strong>
+<p>Click on a day and fill the required fields.</p>
+</div>
+
+<div class="days-column" id="daysColumn"></div>
+
+</section>
+
+</main>
+
+</div>
+
+<script>
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const studentName = localStorage.getItem("studentName") || "Student";
+
+const dayNames = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+const daysColumn = document.getElementById("daysColumn");
+
+dayNames.forEach(day => {
+
+daysColumn.innerHTML += `
+
+<article class="month-card" onclick="toggleDay(this)">
+<h3 class="month-title">${day}</h3>
+<div class="month-cta">Add your entry here</div>
+</article>
+
+<div class="day-panel">
+
+<div class="panel-content">
+
+<label>Name</label>
+<input type="text" class="nameInput" value="${studentName}" readonly>
+
+<label>Date</label>
+<input type="date" class="dateInput">
+
+<label>Activity</label>
+<textarea class="activityInput"></textarea>
+
+<button onclick="saveEntry(this)">Submit Entry</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+function toggleDay(header){
+
+const panel = header.nextElementSibling;
+
+document.querySelectorAll(".day-panel").forEach(p=>{
+if(p!==panel) p.style.maxHeight=null;
+});
+
+panel.style.maxHeight = panel.style.maxHeight ? null : panel.scrollHeight+"px";
+
+}
+
+/* SAVE ENTRY */
+
+function saveEntry(btn){
+
+const panel = btn.closest(".panel-content");
+
+const name = panel.querySelector(".nameInput").value;
+const dateRaw = panel.querySelector(".dateInput").value;
+const activity = panel.querySelector(".activityInput").value;
+
+if(!dateRaw || !activity){
+alert("Please fill date and activity");
+return;
+}
+
+/* convert date */
+
+let parts = dateRaw.split("-");
+let formatted = parts[2]+"/"+parts[1]+"/"+parts[0];
+
+let entry = {
+name:name,
+date:formatted,
+day:parseInt(parts[2]),
+month:parseInt(parts[1]),
+year:parseInt(parts[0]),
+activity:activity
+};
+
+let entries = JSON.parse(localStorage.getItem("logbookEntries")) || [];
+
+/* prevent duplicate same date */
+
+entries = entries.filter(e => !(e.name===name && e.date===formatted));
+
+entries.push(entry);
+
+localStorage.setItem("logbookEntries",JSON.stringify(entries));
+
+alert("Entry saved successfully");
+
+}
+
+</script>
+
+</body>
+</html>

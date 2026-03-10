@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Internship Logbook</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stylelogin.css">
+</head>
+
+<body>
+
+  <main class="page-wrap">
+    <div class="login-shell">
+
+      <div class="brand">
+<div class="logo">Logbook</div>
+<p class="brand-sub">Internship Logbook </p>
+</div>
+
+<div class="card login-card">
+
+<h2 class="card-title">Sign in</h2>
+
+<form id="loginForm" class="form-stack">
+
+<div class="form-row">
+<label class="label">Username</label>
+<input id="username" type="text" placeholder="Enter your name" required>
+</div>
+
+<div class="form-row">
+<label class="label">Password</label>
+<input id="password" type="password" placeholder="Enter password" required>
+</div>
+
+<div class="form-row actions">
+<button class="btn primary" type="submit">Sign in</button>
+</div>
+
+<p id="loginMessage" class="message"></p>
+
+</form>
+</div>
+</div>
+</main>
+
+<script>
+
+const students = [
+{username:"Fongu Munwi",password:"123fon"},
+{username:"Lum Tracy",password:"123lum"},
+{username:"Che Brandon",password:"123che"},
+{username:"Adanui Peter",password:"123ada"}
+];
+
+document.getElementById("loginForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const username=document.getElementById("username").value.trim();
+const password=document.getElementById("password").value.trim();
+
+const user=students.find(s=>s.username===username && s.password===password);
+
+if(user){
+
+localStorage.setItem("studentName",username);
+
+window.location.href="interface.html";
+
+}else{
+
+document.getElementById("loginMessage").innerText="Invalid username or password";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

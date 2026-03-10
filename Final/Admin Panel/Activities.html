@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logbook - Activities</title>
+<link rel="stylesheet" href="weeks1.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+<aside class="sidebar">
+<div class="brand">
+<div class="logo">Logbook</div>
+<div class="org">Traitz Tech</div>
+</div>
+
+<nav class="side-nav">
+<a href="interface1.html" class="nav-item active">Student Activity</a>
+</nav>
+
+<div class="sidebar-footer">
+<small>© <span id="year"></span> Logbook</small>
+</div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<h1 class="page-title" id="monthTitle"></h1>
+</header>
+
+<section class="content">
+
+<div id="activitiesContainer"></div>
+
+</section>
+</main>
+
+</div>
+
+<script>
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const params=new URLSearchParams(window.location.search);
+const monthName=params.get("month");
+
+document.getElementById("monthTitle").innerText=monthName+" 2026";
+
+const container=document.getElementById("activitiesContainer");
+
+const monthIndex=new Date(Date.parse(monthName+" 1, 2026")).getMonth()+1;
+
+let entries=JSON.parse(localStorage.getItem("logbookEntries"))||[];
+
+/* filter month */
+
+entries=entries.filter(e=>e.month===monthIndex);
+
+/* sort by day */
+
+entries.sort((a,b)=>a.day-b.day);
+
+/* group by date */
+
+let grouped={};
+
+entries.forEach(e=>{
+if(!grouped[e.date]) grouped[e.date]=[];
+grouped[e.date].push(e);
+});
+
+/* display */
+
+for(let date in grouped){
+
+let html=`
+
+<div class="day-section">
+
+<h2 class="day-title">${date}</h2>
+
+<table class="activity-table">
+
+<thead>
+<tr>
+<th>Student Name</th>
+<th>Activity</th>
+</tr>
+</thead>
+
+<tbody>
+
+`;
+
+grouped[date].forEach(e=>{
+
+html+=`
+<tr>
+<td>${e.name}</td>
+<td>${e.activity}</td>
+</tr>
+`;
+
+});
+
+html+=`
+
+</tbody>
+</table>
+</div>
+
+`;
+
+container.innerHTML+=html;
+
+}
+
+</script>
+
+</body>
+</html>

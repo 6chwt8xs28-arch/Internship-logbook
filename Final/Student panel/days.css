@@ -1,0 +1,257 @@
+:root{
+  --dark-blue:#0f1723;
+  --dark-blue-2:#1c2833;
+  --muted:#64748b;
+  --card-bg:#ffffff;
+  --accent:#2dd4bf;
+  --instruction-bg:#e8f6f8;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html,body{
+  height:100%;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+  background:#f4f6f9;
+  color:#0b1220;
+  overflow:hidden;
+}
+
+/* Main layout */
+
+.app-shell{
+  display:flex;
+  height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+  position:fixed;
+  left:0;
+  top:0;
+  width:260px;
+  height:100vh;
+
+  background:linear-gradient(180deg,var(--dark-blue),var(--dark-blue-2));
+  color:#fff;
+
+  padding:28px 18px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+/* Brand */
+
+.brand .logo{
+  font-size:22px;
+  font-weight:700;
+  color:var(--accent);
+}
+
+.brand .org{
+  margin-top:6px;
+  color:rgba(255,255,255,0.9);
+  font-size:13px;
+}
+
+/* Navigation */
+
+.side-nav{
+  margin-top:30px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.nav-item{
+  color:rgba(255,255,255,0.9);
+  text-decoration:none;
+  padding:10px 12px;
+  border-radius:8px;
+  font-size:14px;
+  transition:background .15s;
+}
+
+.nav-item:hover{
+  background:rgba(255,255,255,0.05);
+}
+
+.nav-item.active{
+  background:rgba(255,255,255,0.08);
+  font-weight:600;
+}
+
+/* Footer */
+
+.sidebar-footer{
+  font-size:12px;
+  color:rgba(255,255,255,0.8);
+}
+
+/* Main content area */
+
+.main{
+  margin-left:260px;
+  width:100%;
+  height:100vh;
+  overflow-y:auto;
+  padding:28px;
+}
+
+/* Topbar */
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+
+.page-title{
+  font-size:20px;
+}
+
+/* Instruction box */
+
+.instruction{
+  background:var(--instruction-bg);
+  border-radius:8px;
+  padding:14px 16px;
+  border-left:4px solid var(--accent);
+  margin-bottom:18px;
+  box-shadow:0 2px 8px rgba(15,20,35,0.04);
+}
+
+.instruction p{
+  margin-top:8px;
+  font-size:14px;
+  line-height:1.4;
+}
+
+/* Days container */
+
+.days-column{
+  margin-top:20px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+/* Day cards */
+
+.month-card{
+  background:white;
+  border-radius:10px;
+  padding:20px;
+  cursor:pointer;
+
+  box-shadow:0 6px 18px rgba(15,20,35,0.06);
+  border:1px solid rgba(15,20,35,0.03);
+
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+
+.month-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(15,20,35,0.08);
+}
+
+.month-title{
+  font-size:18px;
+  color:#1f6fb0;
+  margin-bottom:8px;
+}
+
+.month-cta{
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* Accordion panels */
+
+.day-panel{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .4s ease;
+  border-top:1px solid #eee;
+  background:#fafafa;
+}
+
+.panel-content{
+  padding:15px;
+}
+
+/* Form styling */
+
+label{
+  font-weight:bold;
+  font-size:14px;
+}
+
+input,textarea{
+  width:100%;
+  padding:10px;
+  margin-top:6px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  font-size:14px;
+}
+
+textarea{
+  resize:none;
+  height:90px;
+}
+
+button{
+  margin-top:12px;
+  padding:9px 14px;
+  background:#0f1723;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:0.9;
+}
+
+/* Responsive layout */
+
+@media (max-width:720px){
+
+  html,body{
+    overflow:auto;
+  }
+
+  .app-shell{
+    flex-direction:column;
+    height:auto;
+  }
+
+  .sidebar{
+    position:relative;
+    width:100%;
+    height:auto;
+  }
+
+  .main{
+    margin-left:0;
+    height:auto;
+    overflow:visible;
+  }
+
+  .side-nav{
+    flex-direction:row;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+}

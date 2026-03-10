@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logbook - Weeks</title>
+<link rel="stylesheet" href="weeks.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+<aside class="sidebar">
+<div class="brand">
+<div class="logo">Logbook</div>
+<div class="org">Traitz Tech</div>
+</div>
+
+<nav class="side-nav">
+<a href="interface.html" class="nav-item active">My logbook</a>
+</nav>
+
+<div class="sidebar-footer">
+<small>© <span id="year"></span> Logbook</small>
+</div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<h1 class="page-title" id="monthTitle"></h1>
+</header>
+
+<section class="content">
+
+<div class="instruction">
+<strong>Instruction</strong>
+<p>Click a week to view the days.</p>
+</div>
+
+<div class="grid months-grid" id="weeksContainer"></div>
+
+</section>
+</main>
+
+</div>
+
+<script>
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const params = new URLSearchParams(window.location.search);
+const monthName = params.get("month");
+
+document.getElementById("monthTitle").innerText = monthName + " ";
+
+const weeksContainer = document.getElementById("weeksContainer");
+
+for(let week = 1; week <= 5; week++){
+
+weeksContainer.innerHTML += `
+
+<a href="days.html?month=${monthName}&week=${week}" class="card">
+
+<article class="month-card">
+
+<h3 class="month-title">Week ${week}</h3>
+
+<div class="month-cta">Click to view days</div>
+
+</article>
+
+</a>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>

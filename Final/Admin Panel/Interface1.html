@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Activities</title>
+<link rel="stylesheet" href="logbook1.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+<aside class="sidebar">
+
+<div class="brand">
+<div class="logo">Logbook</div>
+<div class="org">Traitz Tech</div>
+</div>
+
+<nav class="side-nav">
+<a href="#" class="nav-item active">Student activities</a>
+</nav>
+
+<div class="sidebar-footer">
+<small>© <span id="year"></span> Logbook</small>
+</div>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<h1 class="page-title">Student activities</h1>
+</header>
+
+<section class="content">
+
+<div class="instruction">
+<strong>Instruction</strong>
+<p>Click a month to view activities.</p>
+</div>
+
+<div class="months-grid">
+
+<script>
+
+const months=[
+"January","February","March","April","May","June",
+"July","August","September","October","November","December"
+];
+
+months.forEach(m=>{
+document.write(`
+
+<a href="activities.html?month=${m}" class="card">
+<article class="month-card">
+<h3 class="month-title">${m} 2026</h3>
+</article>
+</a>
+
+`);
+});
+
+</script>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>

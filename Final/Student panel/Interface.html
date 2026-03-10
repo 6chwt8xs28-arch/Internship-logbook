@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Logbook — Dashboard</title>
+  <link rel="stylesheet" href="logbook.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (dark blue column) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">Logbook</div>
+        <div class="org">Traitz Tech</div>
+      </div>
+
+      <nav class="side-nav">
+        <a href="#" class="nav-item active">My logbook</a>
+      
+      </nav>
+
+      <div class="sidebar-footer">
+        <small>© <span id="year"></span> Logbook</small>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <h1 class="page-title">My log book</h1>
+      </header>
+
+      <section class="content">
+        <div class="instruction">
+          <strong>Instruction</strong>
+          <p>
+            Click a month to the view weeks.
+          </p>
+        </div>
+
+        <div class="months-grid">
+          <!-- Example month cards – duplicate or generate as needed -->
+
+          <a href="weeks.html?month=January 2026" class="card">
+          <article class="month-card">
+            <h3 class="month-title">January 2026</h3>
+            <div class="month-cta">Add your entry here</div>
+          </article>
+          </a>
+
+          <a href="weeks.html?month=February 2026" class="card">
+          <article class="month-card">
+            <h3 class="month-title">February 2026</h3>
+            <div class="month-cta">Add your entry here</div>
+          </article>
+          </a>
+
+          <a href="weeks.html?month=March 2026" class="card">
+          <article class="month-card">
+            <h3 class="month-title">March 2026</h3>
+            <div class="month-cta">Add your entry here</div>
+          </article>
+          </a>
+
+          <a href="weeks.html?month=April 2026" class="card">
+          <article class="month-card">
+            <h3 class="month-title">April 2026</h3>
+            <div class="month-cta">Add your entry here</div>
+          </article>
+          </a>
+
+          <a href="weeks.html?month=May 2026" class="card">
+          <article class="month-card">
+            <h3 class="month-title">May 2026</h3>
+            <div class="month-cta">Add your entry here</div>
+          </article>
+          </a>
+
+          <a href="weeks.html?month=June 2026" class="card">
+          <article class="month-card">
+            <h3 class="month-title">June 2026</h3>
+            <div class="month-cta">Add your entry here</div>
+          </article>
+          </a>
+
+          <a href="weeks.html?month=July 2026" class="card">
+          <article class="month-card">
+            <h3 class="month-title">July 2026</h3>
+            <div class="month-cta">Add your entry here</div>
+          </article>
+          </a>
+
+          <a href="weeks.html?month=August 2026" class="card">
+          <article class="month-card">
+            <h3 class="month-title">August 2026</h3>
+            <div class="month-cta">Add your entry here</div>
+          </article>
+          </a>
+
+          <a href="weeks.html?month=September 2026" class="card">
+          <article class="month-card">
+            <h3 class="month-title">September 2026</h3>
+            <div class="month-cta">Add your entry here</div>
+          </article>
+          </a>
+
+          <a href="weeks.html?month=October 2026" class="card">
+          <article class="month-card">
+            <h3 class="month-title">October 2026</h3>
+            <div class="month-cta">Add your entry here</div>
+          </article>
+          </a>
+
+          <a href="weeks.html?month=November 2026" class="card">
+          <article class="month-card">
+            <h3 class="month-title">November 2026</h3>
+            <div class="month-cta">Add your entry here</div>
+          </article>
+          </a>
+
+          <a href="weeks.html?month=December 2026" class="card">
+          <article class="month-card">
+            <h3 class="month-title">December 2026</h3>
+            <div class="month-cta">Add your entry here</div>
+          </article>
+          </a>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // small nicety: set year in sidebar
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
